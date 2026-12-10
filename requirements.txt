@@ -1,0 +1,14 @@
+earthengine-api
+geemap
+tagee
+folium
+numpy
+pandas
+scipy
+rasterio
+geopandas
+shapely
+scikit-learn==1.6.1
+joblib
+shap
+matplotlib
