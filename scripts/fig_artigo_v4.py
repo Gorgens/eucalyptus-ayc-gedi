@@ -4,16 +4,16 @@ Figuras e tabelas da v4 do manuscrito (cenario B: fronteira sem as linhas com
 declividade > 15 graus e RH98 > 55 m; RF com as 11 covariaveis da v3).
 
 Reaproveita as funcoes dos scripts da v3, apontando para as entradas do
-cenario B (resultados/cenario_b/) e para as saidas da v4 (v4/figuras,
+cenario B (resultados/v4/) e para as saidas da v4 (v4/figuras,
 v4/tabelas). Nada da v3 e alterado.
 
-Requer (gerados por modelo_cenario_b.py e
+Requer (gerados por modelo_v4.py e
 resumo_populacao.py):
-  resultados/cenario_b/modelo_rf_cenario_b.pkl
-  resultados/cenario_b/fronteira_filtrada.csv
-  resultados/cenario_b/tabelas/{rf_cv_metricas, rf_importancia_cv, ayc_estados_cenario_b}.csv
-  resultados/cenario_b/mosaicos_reduzidos_cenario_b.npz
-  resultados/cenario_b/populacao_gedi.csv.gz
+  resultados/v4/modelo_rf_v4.pkl
+  resultados/v4/fronteira_filtrada.csv
+  resultados/v4/tabelas/{rf_cv_metricas, rf_importancia_cv, ayc_estados_v4}.csv
+  resultados/v4/mosaicos_reduzidos_v4.npz
+  resultados/v4/populacao_gedi.csv.gz
 
 Saidas:
   v4/figuras/fig_area_estudo.png
@@ -24,8 +24,8 @@ Saidas:
                                                 substitui a dependencia parcial)
   v4/figuras/fig_ayc_mapas.png
   v4/tabelas/tab_rf_cv.tex, tab_ayc_estados.tex
-  resultados/cenario_b/final_df_pot_geo.csv    (pixels unicos da fronteira B)
-  resultados/cenario_b/tabelas/ayc_estados.csv, rf_importancia.csv,
+  resultados/v4/final_df_pot_geo.csv    (pixels unicos da fronteira B)
+  resultados/v4/tabelas/ayc_estados.csv, rf_importancia.csv,
       rf_modelo_resumo.csv, fronteira_por_variavel.csv,
       shap_valores.csv, shap_importancia.csv, shap_resumo_AT.csv
 
@@ -43,14 +43,14 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import modelo_cenario_b as cb          # noqa: E402
+import modelo_v4 as cb          # noqa: E402
 import fig_artigo_v3 as figs           # noqa: E402
 import modelo_relatorio as rep       # noqa: E402
 import tab_artigo_mdpi as tabs       # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 RES = os.path.join(ROOT, 'resultados')
-B = os.path.join(RES, 'cenario_b')
+B = os.path.join(RES, 'v4')
 BTAB = os.path.join(B, 'tabelas')
 V4 = os.path.join(ROOT, 'v4')
 FIG = os.path.join(V4, 'figuras')
@@ -68,9 +68,9 @@ CUMULATIVE = {'AP': ('AP', 500), 'AT': ('AT', 100), 'WC': ('WC', 10)}
 def prepare_inputs():
     geo = pd.read_csv(os.path.join(RES, 'final_df_pot_geo.csv'), encoding='utf-8-sig')
     geo[~cb.removal_mask(geo)].to_csv(GEO_B, index=False, encoding='utf-8-sig')
-    s = pd.read_csv(os.path.join(BTAB, 'ayc_estados_cenario_b.csv'))
+    s = pd.read_csv(os.path.join(BTAB, 'ayc_estados_v4.csv'))
     s.to_csv(os.path.join(BTAB, 'ayc_estados.csv'), index=False, float_format='%.4f')
-    zb = dict(np.load(os.path.join(B, 'mosaicos_reduzidos_cenario_b.npz')))
+    zb = dict(np.load(os.path.join(B, 'mosaicos_reduzidos_v4.npz')))
     zv3 = np.load(os.path.join(RES, 'mosaico_reduzido', 'mosaicos_reduzidos.npz'))
     assert np.allclose(zb['bounds'], zv3['bounds'])
     zb['ayc_plantation_count'] = zv3['ayc_plantation_count']   # cobertura de plantio (independe do modelo)

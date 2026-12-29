@@ -5,7 +5,7 @@ analise de fronteira: MASK == 1 (plantio) e GEDI > 1000 (RH98 > 10 m),
 com cubo_id, linha, coluna, lon, lat e as 13 bandas. Mesmo criterio de
 modelo_fronteira_geo.py.
 
-Saida: resultados/cenario_b/populacao_gedi.csv.gz
+Saida: resultados/v4/populacao_gedi.csv.gz
 """
 
 import glob
@@ -19,7 +19,7 @@ import rasterio
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 CUBE_DIR = os.path.join(ROOT, 'resultados', 'cubos-atual')
-OUT = os.path.join(ROOT, 'resultados', 'cenario_b', 'populacao_gedi.csv.gz')
+OUT = os.path.join(ROOT, 'resultados', 'v4', 'populacao_gedi.csv.gz')
 BANDS = ['MASK', 'GEDI', 'AP', 'PS', 'PW', 'PD', 'AT', 'TM', 'WC', 'CC', 'ELEV', 'SLP', 'CURV']
 
 
